@@ -1,62 +1,74 @@
-# Crypto Transaction Website
+# Crypto Transaction & Blockchain Simulation System
 
-A web-based platform for simulating cryptocurrency trading with real-time price tracking from Binance API.
+A comprehensive web-based platform for managing cryptocurrency transactions with a simulated blockchain backend. This project demonstrates core blockchain concepts, real-time market data integration, and secure user authentication.
 
-## Features
+## 🚀 Features
 
-- **User Authentication**: Secure registration and login system
-- **Real-time Dashboard**: Dark-themed interface showing your USDT, BTC, and ETH balances
-- **Live Price Updates**: BTC and ETH prices fetched from Binance API in real-time
-- **Interactive Charts**: Toggle between line charts and candlestick charts for market analysis
-- **Trading Simulation**: Buy and sell crypto with your virtual balance
-- **Transaction History**: Complete record of all your trading activities
+### 1. User Authentication & Security
+- **Registration & Login**: Secure user management system.
+- **OTP Verification**: Two-factor authentication using PHPMailer (Gmail SMTP).
+- **Public/Private Keys**: RSA-based key management for secure transactions and identities.
 
-## How It Works
+### 2. Portfolio Dashboard
+- **Real-time Asset Tracking**: Monitor balances for USDT, Bitcoin (BTC), and Ethereum (ETH).
+- **Live Market Data**: Integrated with the Binance API for up-to-the-minute price updates.
+- **PnL Analytics**: Automatically calculates Profit and Loss (PnL) and Average Buy Price for your holdings.
 
-### 1. User Login
-- Register a new account or login with existing credentials
-- Secure password hashing and session management
-- User authentication protects all trading features
+### 3. Cryptocurrency Exchange
+- **Buy/Sell Logic**: Execute trades at current market prices.
+- **Transaction History**: Comprehensive log of all user activities.
 
-### 2. Dashboard
-- **Dark-themed** interface designed for extended viewing
-- Displays your current **USDT** balance along with **BTC** and **ETH** holdings
-- Real-time price updates from Binance API refresh every few seconds
-- Interactive charts for visualizing price trends
-- Mobile-responsive design works across devices
+### 4. Blockchain Simulation
+- **Block Mining**: Transactions are periodically grouped and mined into blocks using SHA-256 hashing.
+- **Immutable Ledger**: Each block contains the hash of the previous block, ensuring data integrity.
+- **Blockchain Explorer**: A dedicated interface to inspect blocks, their hashes, and the transactions contained within.
 
-### 3. Buy/Sell Functionality
-- Intuitive trading form to simulate cryptocurrency purchases and sales
-- Buy crypto using your USDT balance
-- Sell your crypto holdings to increase your USDT balance
-- All transactions are recorded in the database for reporting
-- Real-time balance updates
+### 5. Peer-to-Peer Transfers
+- **Claim & Transfer**: Send and receive crypto assets between users using their public keys.
 
-### 4. User Experience
-- Fast, responsive interface with minimal loading times
-- Session-based authentication for security
-- Logout functionality to protect your account
+## 🛠️ Technology Stack
 
-## Tech Stack
+- **Frontend**: HTML5, CSS3 (Modern UI with glassmorphism effects), JavaScript.
+- **Backend**: PHP 8.x.
+- **Database**: PostgreSQL.
+- **APIs**: Binance Market Data API.
+- **Libraries**: PHPMailer.
 
-### Front-End
-- HTML5, CSS3 with custom dark theme
-- JavaScript (ES6+)
-- Chart.js for interactive price charts
-- Responsive design with CSS Grid/Flexbox
-
-### Back-End
-- PHP for server-side logic and API integration
-- MySQL database for storing user data and transactions
-- Session management for user authentication
-
-### External Integrations
-- Binance API for real-time cryptocurrency price data
-
-## Installation
+## ⚙️ Setup Instructions
 
 ### Prerequisites
-- Web server with PHP 7.4+ support (Apache, Nginx, etc.)
-- MySQL 5.7+ or MariaDB 10.3+
-- PHP with cURL and mysqli extensions enabled
+- **Apache Server** (e.g., via XAMPP).
+- **PostgreSQL** installed and running.
+- **Composer** (optional, for PHPMailer management).
 
+### 1. Database Configuration
+1. Create a database named `crypto_transaction` in PostgreSQL.
+2. Configure your connection details in `config/database.php`:
+   ```php
+   $host = 'localhost';
+   $port = '5432';
+   $dbname = 'crypto_transaction';
+   $db_user = 'your_username';
+   $db_pass = 'your_password';
+   ```
+
+### 2. PHPMailer Setup (OTP)
+To enable OTP emails, update the SMTP settings in `includes/send_otp.php`:
+- Update `Username` with your Gmail address.
+- Update `Password` with a Gmail **App Password**.
+
+### 3. Running the Project
+1. Move the project folder to your server directory (e.g., `C:\xampp\htdocs\`).
+2. Start Apache and ensure PostgreSQL is accessible.
+3. Access the project via `http://localhost/Web_programming_project_2025_test/`.
+
+## 📂 Project Structure
+- `assets/`: UI styling (CSS) and client-side logic (JS).
+- `config/`: System configurations (DB, API, Sessions).
+- `includes/`: Reusable components (Header, Footer, Functions) and PHPMailer.
+- `keys/`: Storage for generated RSA PEM files.
+- `blockchain_explorer.php`: Interface for viewing the ledger.
+- `buy_sell.php`: Trading interface.
+
+## 📝 License
+This project was developed as part of a Web Programming course (2025). 
